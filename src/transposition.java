@@ -37,7 +37,7 @@ public class transposition {
         [l,a, ,e]
         [ , ,x, ]
         */
-        char [][] res = new char[(input.length()/4)][4];
+        char [][] res = new char[(input.length()/4+1)][4];
         int keyI = 0;
 
         for ( int i = 0; i < res.length; i++){
@@ -50,4 +50,20 @@ public class transposition {
         }
         return res;
     }
+
+    public String decrypt (int[] key, char[][] crypted){
+        //given a [][] of chars, follow key
+        StringBuilder sb = new StringBuilder();
+        int KeyI =0;
+        for (char[] chars : crypted) {
+            for (int j = 0; j < chars.length; j++) {
+                if (chars[key[KeyI % 4]] == 0) break;
+                sb.append(chars[key[KeyI % 4]]);
+                KeyI++;
+
+            }
+        }
+        return sb.toString();
+    }
+
 }
