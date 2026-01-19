@@ -3,7 +3,7 @@ import java.util.Arrays;
 public class Main {
    public static void main(String[] args) {
 
-       /* 2/2 success
+       /* 2/2 Caesar cipher success
         * ✅encrypt
         * ✅decrypt*/
        cipher cipher = new cipher();
@@ -14,7 +14,7 @@ public class Main {
         input = cipher.decrypt(input);
        System.out.println( input);
 
-       /* 2/2 Success
+       /* 2/2 Atbash cipher success
        * ✅encrypt
        * ✅decrypt*/
        System.out.println("-------------------------------------------------");
@@ -26,12 +26,12 @@ public class Main {
        System.out.println(input2);
 
 
-    /* 2/2 Success
+    /* 2/2 Transposition cipher success
     * ✅encrypt
     * ✅decrypt */
       transposition t = new transposition();
       String input3="go through the moongate for the individual oral please";
-       System.out.println("-------------------------------------------------");
+      System.out.println("-------------------------------------------------");
       char [][] c = t.encrypt(input3);
       System.out.println(Arrays.toString(t.getKey()));
        for (char[] chars : c) {
@@ -39,6 +39,9 @@ public class Main {
        }
        int[] key = t.getKey();
        System.out.println(t.decrypt(key, c));
+
+
        System.out.println("-------------------------------------------------");
+
    }
 }
